@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "유튜브 듀얼 모니터 리모컨",
+  "version": "1.0",
+  "description": "youtube.com에서 클릭한 영상을 별도 전체화면 재생창으로 넘깁니다.",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "전체화면 재생창 열기"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
